@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Cart</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        .cart-container {
+            width: 80%;
+            margin: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            background: #fff;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .cart-item img {
+            width: 90px;
+            height: 90px;
+            object-fit: cover;
+            margin-right: 15px;
+            border-radius: 6px;
+        }
+
+        .item-details {
+            flex: 1;
+        }
+
+        .item-details h4 {
+            margin: 0;
+        }
+
+        .quantity-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .quantity-box button {
+            padding: 5px 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .quantity-box input {
+            width: 40px;
+            text-align: center;
+        }
+
+        .total-box {
+            text-align: right;
+            font-size: 18px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="cart-container">
+
+    <h2>Your Cart</h2>
+    <a href="/">← Back to Products</a>
+    <hr>
+
+    {% if cart_items %}
+        {% for item in cart_items %}
+        <div class="cart-item">
+
+            <!-- Checkbox -->
+            <input type="checkbox" name="select_item">
+
+            <!-- Product Image -->
+            <img src="{{ url_for('static', filename=item[4]) }}">
+
+            <!-- Product Details -->
+            <div class="item-details">
+                <h4>{{ item[1] }}</h4>
+                <p>₹{{ item[2] }} / {{ item[3] }}</p>
+
+                <!-- Quantity Buttons -->
+                <div class="quantity-box">
+                    <button>-</button>
+                    <input type="text" value="1">
+                    <button>+</button>
+                </div>
+            </div>
+
+        </div>
+        {% endfor %}
+
+        <div class="total-box">
+            <strong>Total: ₹{{ total }}</strong>
+        </div>
+
+    {% else %}
+        <p>Your cart is empty</p>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,122 @@
+body {
+    font-family: Arial;
+    padding: 20px;
+    background-color: white;
+}
+
+/* Top bar */
+.top-bar {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 25px;
+    background-color:  #5d4037;
+    width: 100%;
+    height: 100px;
+}
+
+/* Logo */
+.logo {
+    width: 350px;
+    height: 80px;
+    border-radius: 25px;
+    margin-left: 10px;
+}
+
+/* Search box */
+.search-box {
+    display: flex;
+    align-items: center;
+    width: 300px;
+    padding: 10px 15px;
+    border: 1px solid #ccc;
+    border-radius: 25px;
+    background-color: #f9f9f9;
+    height:30px;
+}
+
+/* Search icon */
+.search-box i {
+    color: gray;
+    font-size: 30px;
+}
+
+/* Search input */
+.search-box input {
+    border: none;
+    outline: none;
+    margin-left: 10px;
+    width: 100%;
+    font-size: 14px;
+    background: transparent;
+}
+
+.cart{
+    font-family: Arial, sans-serif;
+    margin-left: 10px;
+    color: white;
+    font-weight: bolder;
+    text-decoration: none;
+    border: 0;
+}
+
+.cata{
+    font-family: Arial, sans-serif;
+    margin-left: 4px;
+    color: white;
+    font-weight: bolder;
+    text-decoration: none;
+    border: 0;
+}
+
+.order{
+    font-family: Arial, sans-serif;
+    margin-left: 4px;
+    color: white;
+    font-weight: bolder;
+    text-decoration: none;
+    border: 0;
+}
+
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px,1fr));
+    gap: 20px;          /* space between products */
+    padding: 10px;
+    max-height: 80vh;   /* max height for scrolling */
+    overflow-y: auto;   /* vertical scroll if many products */
+}
+
+.product {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+    background-color: #fff;
+}
+
+.product-image {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+button {
+    padding: 8px 12px;
+    background-color: #2e7d32;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+
+button {
+    padding: 8px 12px;
+    background-color: green;
+    color: white;
+    border: none;
+    border-radius: 4px;
+}
